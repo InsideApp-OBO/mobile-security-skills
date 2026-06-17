@@ -30,6 +30,14 @@ A shareable collection of [Claude Code Agent Skills](https://code.claude.com/doc
 | [secure-mobile-dev-guide](skills/secure-mobile-dev-guide/) | Interactive secure development guidance with code examples for Android and iOS |
 | [mobile-pentest-plan](skills/mobile-pentest-plan/) | Generate comprehensive penetration testing plans based on MASTG methodology |
 
+### Reporting & Orchestration Skills
+
+| Skill | Description |
+|-------|-------------|
+| [maswe-mapper](skills/maswe-mapper/) | Map all audit findings to canonical MASWE weakness IDs for standardised, traceable reporting |
+| [consolidate-report](skills/consolidate-report/) | Aggregate all MASVS_*_AUDIT.md files into a single SECURITY_AUDIT_REPORT.md with Executive Summary, unified findings table, compliance matrix, and remediation roadmap |
+| [full-security-audit](skills/full-security-audit/) | One-command orchestrator: runs all 13 skills in order and produces a complete audit report |
+
 ## Installation
 
 ### Option 1: As a project plugin
@@ -65,15 +73,30 @@ cp -r skills/* ~/.claude/skills/
 Skills are invoked automatically by Claude Code when relevant, or manually:
 
 ```
-# Run a specific audit against your codebase
+# Full audit in one command (recommended)
+/full-security-audit                        # targets current directory
+/full-security-audit ./path/to/mobile/app   # explicit path
+
+# Consolidate existing audit reports into one document
+/consolidate-report                         # targets current directory
+
+# Run a specific domain audit
 /secure-storage-audit ./path/to/mobile/app
 /crypto-review ./path/to/mobile/app
+/auth-assessment ./path/to/mobile/app
 /network-security-check ./path/to/mobile/app
+/platform-interaction-review ./path/to/mobile/app
+/code-quality-scan ./path/to/mobile/app
+/resilience-assessment ./path/to/mobile/app
+/privacy-audit ./path/to/mobile/app
 
 # Generate compliance artifacts
 /masvs-checklist ./path/to/mobile/app
 /mobile-threat-model ./path/to/mobile/app
 /mobile-pentest-plan ./path/to/mobile/app
+
+# Map findings to MASWE weakness IDs
+/maswe-mapper ./path/to/mobile/app
 
 # Get secure development guidance
 /secure-mobile-dev-guide how to store tokens securely
